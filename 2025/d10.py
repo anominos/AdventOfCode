@@ -154,3 +154,27 @@ for x in l:
     # print(type(opt.model()[cost]))
     # break
 print(cc)
+
+for x in l:
+    targ, *b, r = x
+    b = [list(map(int, i[1:-1].split(","))) for i in b]
+    r = tuple(map(int, r[1:-1].split(",")))
+
+    mat = []
+    for i,x in enumerate(r):
+        mrow = []
+        for j,y in enumerate(b):
+            mrow.append(int(i in y))
+
+        mat.append(mrow)
+
+    mat = np.array(mat)
+    # print(mat)
+    # inv = np.linalg.inv(mat)
+    # print(inv)
+    targs = np.column_stack(r).transpose()
+    # print(inv @ targs)
+    res = np.linalg.lstsq(mat, targs)
+    print(res)
+    print(len(b), len(r))
+    input()
