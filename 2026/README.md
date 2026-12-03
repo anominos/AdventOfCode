@@ -22,3 +22,12 @@ Oof missed r->r = 6 and made a typo.
 Part a, each step only cares about the letter before: sum the distances, where the distances is cur_idx - prev_idx with proper modulo-ing
 
 Part b, trivially the optimal solution is to do as many of the same letter as possible, and maximise the transitions. Therefore sort in the order: "rvbgyo"
+
+## Day 3
+8:51/14:59
+
+Welp i solved for rectangles not squares.
+
+Part a, I went by rows, so for each pair of rows find how many pairs of numbers are the same. Probably some way better to do this with itertools.permutations or something
+
+Part b, have a list of (x, y) coords, for each pair of coords, the other two squares are x-dy, y+dx, so check if they exist. Apparently this double counts so halve it, maybe because formula works for both the clockwise adjacent and anti-clockwise adjacent to top-left? Also this was slow but orderedset probably is faster, but it finished before i could fix it.
