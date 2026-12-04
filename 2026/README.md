@@ -31,3 +31,11 @@ Welp i solved for rectangles not squares.
 Part a, I went by rows, so for each pair of rows find how many pairs of numbers are the same. Probably some way better to do this with itertools.permutations or something
 
 Part b, have a list of (x, y) coords, for each pair of coords, the other two squares are x-dy, y+dx, so check if they exist. Apparently this double counts so halve it, maybe because formula works for both the clockwise adjacent and anti-clockwise adjacent to top-left? Also this was slow but orderedset probably is faster, but it finished before i could fix it.
+
+## Day 4
+
+6:13/7:05
+
+If only my code was always bug free
+
+For each string, bruteforce over length of instruction ascending. For a length n, get every nth character starting from all the different starting index. For each start, if all the strings are the same or "?" then that length is valid. Works for both part a and b (what was intended for a?)
