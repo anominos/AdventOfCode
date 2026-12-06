@@ -48,3 +48,13 @@ Not bad, if i didn't use combintation_with_replacement instead of product
 Part 1: implement the machine. Then bruteforce the possible combination of buttons.
 
 Part 2: implement the new machine, then observe that previous button presses don't matter. Therefore we can treat this as a graph, with nodes being displayed number and edges being buttons. Search on graph with BFS.
+
+## Day 6
+
+10:24/1:00:02
+
+Why can't i do simple math
+
+Part 1: create adjacency lists. Each corner has 2 connections, and we have 4 of them. bfs from each corner to get distances from corners. The cell with the same distance from each corner is the centre.
+
+Part 2: You can find the x, y coordinate based on distances from two adjacent corners. First, the length of the square is the distance to centre `l`. Then, with corner `c0` at `(0, 0)` and corner `c1` at `(0, l)`, and distances from corners `d_c0` and `d_c1`, then you have `x + y = d_c0` and `x + l-y = d_c1`, which solves to: `2x = d_c0 - d_c1 + l`, `2y = d_c0 + d_c1 - l`. To orient and position the light, you just need to swap x and y, and do `x'=l-x`, `y'=l-y`, and position it. I did this manually by inspection.
