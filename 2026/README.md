@@ -68,3 +68,15 @@ z3 again. didn't realise simple elimination wouldnt work, and thought it was a b
 Part 1: was enough to assume the first item in each instruction was the result, and recurse through instructions to solve
 
 Part 2: use z3.
+
+## Day 8
+
+04:45/45:30
+
+struggled to build a dp ground up, then realised we don't need dp and just recursion is enough.
+
+Part 1: construct the string as shown
+
+Part 2: All indices in the resulting string must be copied from the original string. Therefore we can define a function `get_start_idx(end_idx)` which maps any index in the resulting string back to its index in the original. If we know which step `end_idx` was added to the string, we can calculate which index it was copied from at that step. On step `x`, the substring starting at index `i = len(s) + x_th triangle number` and length `x` was reversed and appended to the string, so `get_start_idx(end_idx) = i + x - end_idx + x`. Then we recurse until we reach an index in the start.
+
+To get which step we came from, you can precalculate the possible starting indices from each step and linear search. There is a more efficient solution where you compute it online with binary search (but im lazy)
