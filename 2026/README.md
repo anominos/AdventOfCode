@@ -58,3 +58,13 @@ Why can't i do simple math
 Part 1: create adjacency lists. Each corner has 2 connections, and we have 4 of them. bfs from each corner to get distances from corners. The cell with the same distance from each corner is the centre.
 
 Part 2: You can find the x, y coordinate based on distances from two adjacent corners. First, the length of the square is the distance to centre `l`. Then, with corner `c0` at `(0, 0)` and corner `c1` at `(0, l)`, and distances from corners `d_c0` and `d_c1`, then you have `x + y = d_c0` and `x + l-y = d_c1`, which solves to: `2x = d_c0 - d_c1 + l`, `2y = d_c0 + d_c1 - l`. To orient and position the light, you just need to swap x and y, and do `x'=l-x`, `y'=l-y`, and position it. I did this manually by inspection.
+
+## Day 7
+
+09:53/1:45:31
+
+z3 again. didn't realise simple elimination wouldnt work, and thought it was a bug in my code.
+
+Part 1: was enough to assume the first item in each instruction was the result, and recurse through instructions to solve
+
+Part 2: use z3.
