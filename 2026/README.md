@@ -80,3 +80,12 @@ Part 1: construct the string as shown
 Part 2: All indices in the resulting string must be copied from the original string. Therefore we can define a function `get_start_idx(end_idx)` which maps any index in the resulting string back to its index in the original. If we know which step `end_idx` was added to the string, we can calculate which index it was copied from at that step. On step `x`, the substring starting at index `i = len(s) + x_th triangle number` and length `x` was reversed and appended to the string, so `get_start_idx(end_idx) = i + x - end_idx + x`. Then we recurse until we reach an index in the start.
 
 To get which step we came from, you can precalculate the possible starting indices from each step and linear search. There is a more efficient solution where you compute it online with binary search (but im lazy)
+
+## Day 9
+17:57/02:15:37
+
+Wow that was hard (some could say NP-hard), backtracking was too slow which was minorly suprising, i think i needed to run the greedy between guesses, but i thought of the dsu connected components thing before realising this.
+
+Part 1: For each square, maintain a set of possible values. Check its adjacent squares for values that would constraint this square e.g. (`F` above a square would prevent `-`, `F`, `7` because the top of this square must have a connection, and likewise `J` above blocks `|`, `J`, `L` since there has to be no connection). If there is only one possible value, fill it in the grid. Repeat until no more changes.
+
+Part 2: Main new constraint is the single connected component. Maintain the connected components (e.g. DSU). Whenever we are stuck following part 1's algorithm, add an additional check which ensures using a value does not connect 2 already connected components (ie introduces a loop).
