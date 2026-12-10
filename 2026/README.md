@@ -89,3 +89,12 @@ Wow that was hard (some could say NP-hard), backtracking was too slow which was 
 Part 1: For each square, maintain a set of possible values. Check its adjacent squares for values that would constraint this square e.g. (`F` above a square would prevent `-`, `F`, `7` because the top of this square must have a connection, and likewise `J` above blocks `|`, `J`, `L` since there has to be no connection). If there is only one possible value, fill it in the grid. Repeat until no more changes.
 
 Part 2: Main new constraint is the single connected component. Maintain the connected components (e.g. DSU). Whenever we are stuck following part 1's algorithm, add an additional check which ensures using a value does not connect 2 already connected components (ie introduces a loop).
+
+## Day 10
+
+13:40/1:34:02
+
+Im so sad I did the a-star and it was really slow so i thought we needed to solve a case by hand, but it was cuz i used sum instead of max in my heuristic...
+
+Part 1: bfs
+Part 2: a-star, use part 1 to precompute true distance from every point, and use maximum distance remaining across all cells as heuristic
