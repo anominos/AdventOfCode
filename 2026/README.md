@@ -98,3 +98,12 @@ Im so sad I did the a-star and it was really slow so i thought we needed to solv
 
 Part 1: bfs
 Part 2: a-star, use part 1 to precompute true distance from every point, and use maximum distance remaining across all cells as heuristic
+
+## Day 11
+
+03:28/02:29:26
+
+Ranges are very sad to debug if you don't get it right the first try. I did try to z3 some constraints, but didn't work.
+
+Part 1: implement the instructions. Can use eval to remove some parsing.
+Part 2: Keep track of possible ranges as array of (lower bound, upper bound) that map to the target. Iterate over the list of instructions in reverse, starting with the ranges [[2026, 2026]]. The following description uses inclusive bounds. At each instruction, work out the list of ranges that map to the current ranges after the instruction. For non-conditionals, simply increment/decrement the bounds appropriately (swap lb and ub in X-acc case). For conditionals, work out the ranges that fail the conditional and that pass the conditional. E.g. for `acc = acc + X if acc < Y`, given a range `(lb, ub)`, the fail conditional case (i.e. this instruction is skipped) yields the range `(max(Y, lb), ub)`, since only acc>=Y will skip. In the success conditional case, the previous value must have been `current - X`, which was `< Y`.  Therefore the range is `(lb-x, min(Y-1, ub-x))`. Repeat this analysis for all 4 cases to form a new list of conditionals. We should then merge overlapping ranges and remove invalid ones. Invalid ones are `lb > ub`, and merging can be done by sorting ranges by `ub` and repeatedly merging adjacent ranges greedily.
