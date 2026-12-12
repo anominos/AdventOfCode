@@ -107,3 +107,16 @@ Ranges are very sad to debug if you don't get it right the first try. I did try 
 
 Part 1: implement the instructions. Can use eval to remove some parsing.
 Part 2: Keep track of possible ranges as array of (lower bound, upper bound) that map to the target. Iterate over the list of instructions in reverse, starting with the ranges [[2026, 2026]]. The following description uses inclusive bounds. At each instruction, work out the list of ranges that map to the current ranges after the instruction. For non-conditionals, simply increment/decrement the bounds appropriately (swap lb and ub in X-acc case). For conditionals, work out the ranges that fail the conditional and that pass the conditional. E.g. for `acc = acc + X if acc < Y`, given a range `(lb, ub)`, the fail conditional case (i.e. this instruction is skipped) yields the range `(max(Y, lb), ub)`, since only acc>=Y will skip. In the success conditional case, the previous value must have been `current - X`, which was `< Y`.  Therefore the range is `(lb-x, min(Y-1, ub-x))`. Repeat this analysis for all 4 cases to form a new list of conditionals. We should then merge overlapping ranges and remove invalid ones. Invalid ones are `lb > ub`, and merging can be done by sorting ranges by `ub` and repeatedly merging adjacent ranges greedily.
+
+## Day 12
+02:42:24/02:42:28
+
+implementation final day be like
+
+Idea is to only keep track of only edge-to-edge distances at each recursion level for each room.
+Assume you have a map per room of `room_d[start_pos] = {end_pos: distance from start to end}` where all starts and ends are at the edge of the room.
+For the next level up, we want to dijkstras on the grid to construct the same distance map.
+We use coords as nodes, bearing in mind that we need to shift coords in lower levels based on where they are instantiated.
+We find the coords of edge squares in the new coord system by taking edges in recursive mode grid and then the corresponding edge in the room map from the level below (aka left edge in recursive grid, so take only left start_pos in `room_d`), and scaling appropriately.
+Edges in the graph are then just every path through the current coord in the lower level, which is stored in `room_d`.
+Then its just a case of correctly shifting the coords and keeping track of the out-by-ones when moving from one room to the next.
